@@ -9,7 +9,7 @@
 
       :root {
         color-scheme: light;
-        --bg-main: #f8f6ff;
+        --bg-main: #f6f8ff;
         --bg-soft: #f1ecff;
         --card: #ffffff;
         --text: #10213a;
@@ -18,7 +18,7 @@
         --primary-soft: #8373ff;
         --button-alt: #4338ca;
         --border: rgba(97, 66, 186, 0.16);
-        --shadow: 0 20px 48px rgba(34, 37, 89, 0.08);
+        --shadow: 0 18px 45px rgba(34, 37, 89, 0.08);
       }
 
       * {
@@ -30,7 +30,7 @@
         min-height: 100vh;
         font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
         color: var(--text);
-        background: radial-gradient(circle at 15% 12%, rgba(124, 58, 237, 0.16), transparent 22%), radial-gradient(circle at 85% 8%, rgba(99, 102, 241, 0.12), transparent 18%), linear-gradient(180deg, #faf7ff 0%, #f5f0ff 42%, #f8f6ff 100%);
+        background: linear-gradient(135deg, #f5f7ff 0%, #f9f7ff 55%, #eef2ff 100%);
       }
 
       .intro-screen {
@@ -56,6 +56,16 @@
         box-shadow: 0 32px 72px rgba(58, 45, 121, 0.12);
         text-align: center;
         backdrop-filter: blur(16px);
+      }
+
+      .brand-label {
+        display: inline-block;
+        font-size: 0.88rem;
+        font-weight: 700;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: rgba(55, 65, 81, 0.75);
+        margin-bottom: 18px;
       }
 
       .brand-mark {
@@ -96,7 +106,7 @@
         border-radius: 24px;
         background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), #f8f5ff 100%);
         border: 1px solid var(--border);
-        box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.9), 0 10px 24px rgba(96, 70, 222, 0.08);
+        box-shadow: 0 10px 24px rgba(96, 70, 222, 0.1);
       }
 
       .hidden {
@@ -104,23 +114,33 @@
       }
 
       .container {
-        max-width: 1120px;
+        max-width: 1180px;
         margin: 0 auto;
         padding: 24px;
       }
 
+      .app-shell {
+        padding-top: 8px;
+      }
+
       .panel {
-        background: rgba(255, 255, 255, 0.96);
+        background: rgba(255, 255, 255, 0.97);
         border: 1px solid rgba(111, 66, 193, 0.12);
         border-radius: 28px;
         padding: 28px;
         margin-bottom: 22px;
-        box-shadow: var(--shadow);
+        box-shadow: none;
+        position: relative;
+        text-align: center;
       }
 
       h1,
       h2 {
         margin-top: 0;
+      }
+
+      .panel h2 {
+        text-align: center;
       }
 
       label {
@@ -158,23 +178,23 @@
         color: white;
         cursor: pointer;
         font-weight: 700;
-        transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+        transition: transform 0.2s ease, opacity 0.2s ease;
         border: none;
         border-radius: 999px;
-        box-shadow: 0 16px 34px rgba(124, 58, 237, 0.18);
+        box-shadow: none;
         padding: 14px 18px;
       }
 
       button:hover {
         transform: translateY(-1px);
-        box-shadow: 0 18px 42px rgba(124, 58, 237, 0.22);
+        box-shadow: none;
       }
 
       button.secondary {
         background: #ede8ff;
         color: #3f2b73;
         border-color: transparent;
-        box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.85);
+        box-shadow: none;
       }
 
       .app-shell {
@@ -185,12 +205,29 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        gap: 12px;
+        gap: 16px;
         margin-bottom: 18px;
+        padding: 28px 32px;
+        border-radius: 28px;
+        background: linear-gradient(135deg, #2f176d 0%, #5d2fc8 50%, #7f57e8 100%);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: none;
       }
 
       .top-bar .actions {
         margin: 0;
+      }
+
+      .top-bar .muted {
+        color: rgba(255, 255, 255, 0.86);
+        font-size: 0.96rem;
+      }
+
+      .top-bar h1 {
+        font-size: 1.8rem;
+        margin-bottom: 4px;
+        color: #ffffff;
+        letter-spacing: 0.02em;
       }
 
       .grid {
@@ -204,6 +241,16 @@
         border: 1px solid rgba(111, 66, 193, 0.12);
         padding: 16px;
         border-radius: 22px;
+      }
+
+      .spotify-artwork {
+        text-align: center;
+        margin-bottom: 14px;
+      }
+
+      .spotify-artwork img {
+        width: 100%;
+        border-radius: 16px;
       }
 
       iframe {
@@ -239,11 +286,13 @@
         padding: 12px;
         border-radius: 16px;
         margin-bottom: 12px;
+        text-align: center;
       }
 
       .actions {
         display: flex;
         gap: 10px;
+        flex-wrap: wrap;
       }
 
       .actions button {
@@ -266,6 +315,259 @@
         font-size: 0.95em;
         margin-top: 10px;
       }
+
+      .onboarding-panel {
+        min-height: 420px;
+      }
+
+      .onboarding-step {
+        display: none;
+      }
+
+      .onboarding-step.active {
+        display: block;
+      }
+
+      .onboarding-title {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+        color: #36216d;
+        text-align: center;
+      }
+
+      .onboarding-subtext {
+        font-size: 1rem;
+        color: var(--text-muted);
+        margin-bottom: 20px;
+        text-align: center;
+      }
+
+      .choice-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 14px;
+      }
+
+      .option-btn {
+        width: 100%;
+        padding: 16px 14px;
+        border-radius: 20px;
+        border: 1px solid #e4dcff;
+        background: #f8f5ff;
+        color: #4b2e95;
+        box-shadow: none;
+        font-weight: 700;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+      }
+
+      .option-btn:hover {
+        transform: translateY(-1px);
+        box-shadow: none;
+      }
+
+      .option-btn .emoji {
+        font-size: 1.45rem;
+      }
+
+      .progress-dots {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 24px;
+      }
+
+      .progress-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #dfd5f8;
+      }
+
+      .progress-dot.active {
+        background: linear-gradient(135deg, var(--primary), var(--button-alt));
+        transform: scale(1.18);
+      }
+
+      .history-controls {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+
+      .page-title-row {
+        margin-bottom: 16px;
+      }
+
+      .page-title-row h2 {
+        margin-bottom: 6px;
+      }
+
+      .history-controls button {
+        width: auto;
+        padding: 8px 12px;
+        margin-bottom: 0;
+        font-size: 0.84rem;
+        border-radius: 999px;
+        background: #f3ebff;
+        color: #4b2e95;
+        box-shadow: none;
+      }
+
+      .history-controls button:hover {
+        transform: none;
+        box-shadow: none;
+      }
+
+      .history-search {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+
+      .history-search input {
+        margin-bottom: 0;
+        min-width: 220px;
+        flex: 1;
+      }
+
+      .history-search button {
+        margin-bottom: 0;
+        width: auto;
+      }
+
+      .password-wrap {
+        position: relative;
+        width: 100%;
+      }
+
+      .password-wrap input {
+        padding-right: 48px;
+      }
+
+      .password-toggle {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 28px;
+        height: 28px;
+        padding: 0;
+        margin: 0;
+        border: none;
+        background: transparent;
+        color: var(--text-muted);
+        box-shadow: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .password-toggle:hover {
+        transform: translateY(-50%) scale(1.04);
+        box-shadow: none;
+        color: #3f2b73;
+      }
+
+      /* SVG icon sizing */
+      .password-toggle svg {
+        width: 18px;
+        height: 18px;
+        display: block;
+      }
+
+      /* show eye by default, show eye-slash when .active */
+      .password-toggle .eye-slash {
+        display: none;
+      }
+      .password-toggle.active .eye {
+        display: none;
+      }
+      .password-toggle.active .eye-slash {
+        display: block;
+      }
+      .page-controls-inline {
+        position: absolute;
+        right: 14px;
+        top: 12px;
+        display: flex;
+        gap: 8px;
+        z-index: 1300;
+      }
+
+      .inline-nav-btn {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        border: none;
+        background: rgba(63,43,115,0.96);
+        color: #fff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 6px 18px rgba(63,43,115,0.18);
+        cursor: pointer;
+        padding: 0;
+      }
+
+      .inline-nav-btn svg { width: 12px; height: 12px; stroke: #fff; stroke-width: 1.8; fill: none; }
+      /* Page navigation (back/forward) buttons */
+      .page-nav {
+        position: fixed;
+        left: 12px;
+        right: auto;
+        bottom: 18px;
+        display: flex;
+        gap: 10px;
+        z-index: 2147483647;
+        pointer-events: auto;
+        align-items: center;
+        transition: opacity 200ms ease, transform 200ms ease;
+      }
+
+      .nav-btn {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        border: none;
+        background: linear-gradient(135deg, var(--primary), var(--button-alt));
+        color: #fff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        box-shadow: 0 10px 30px rgba(63, 43, 115, 0.18);
+        cursor: pointer;
+        padding: 0;
+      }
+
+      .nav-btn svg {
+        width: 14px;
+        height: 14px;
+        display: block;
+        fill: none;
+        stroke: #fff;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .nav-btn:hover { transform: translateY(-3px) scale(1.02); }
+      /* Force pageNav to the left edge in case other rules override it */
+      #pageNav {
+        left: 6px !important;
+        right: auto !important;
+        justify-content: flex-start !important;
+        transform: none !important;
+      }
     </style>
   </head>
   <body>
@@ -286,7 +588,22 @@
           </div>
           <form id="authForm">
             <input id="usernameInput" placeholder="아이디" required />
-            <input id="passwordInput" type="password" placeholder="비밀번호" required />
+            <div class="password-wrap">
+              <input id="passwordInput" type="password" placeholder="비밀번호" required />
+              <button type="button" class="password-toggle" id="passwordToggleBtn" aria-label="비밀번호 표시" title="비밀번호 표시/숨기기">
+                <!-- Eye (visible) -->
+                <svg class="eye" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <!-- Eye with slash (hidden) -->
+                <svg class="eye-slash" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M3 3l18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
             <button type="submit" id="authSubmitBtn">로그인</button>
           </form>
           <div id="authMessage" class="message"></div>
@@ -294,72 +611,137 @@
       </div>
     </section>
 
+    <!-- Page navigation controls (hidden on login) -->
+    <div id="pageNav" class="page-nav hidden" aria-hidden="true">
+      <button id="navBackBtn" class="nav-btn" title="뒤로 가기" aria-label="뒤로 가기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+    </div>
+
     <section id="mainApp" class="app-shell hidden">
       <div class="container">
         <div class="top-bar">
           <div>
-            <h1>🌤️ 날씨/기분 기반 노래 추천</h1>
-            <p class="muted">YouTube Data API로 추천 동영상을 불러오고, 히스토리와 조회수까지 관리합니다.</p>
+            <h1>VibeCatch</h1>
+            <p class="muted">오늘의 분위기에 맞는 음악을 추천해 드립니다.</p>
           </div>
           <div class="actions">
+            <button id="myPageBtn" class="secondary">My Page</button>
             <button id="logoutBtn" class="secondary">로그아웃</button>
           </div>
         </div>
 
-        <div class="panel">
-          <h2>추천 조건 선택</h2>
-          <label>날씨</label>
-          <select id="weather">
-            <option value="맑음">맑음</option>
-            <option value="흐림">흐림</option>
-            <option value="눈">눈</option>
-            <option value="비">비</option>
-            <option value="더움">더움</option>
-            <option value="쌀쌀">쌀쌀</option>
-            <option value="추움">추움</option>
-          </select>
-
-          <label>기분</label>
-          <select id="mood">
-            <option value="상쾌">상쾌</option>
-            <option value="보통">보통</option>
-            <option value="기쁨">기쁨</option>
-            <option value="우울">우울</option>
-            <option value="슬픔">슬픔</option>
-            <option value="화남">화남</option>
-          </select>
-
-          <label>좋아하는 장르</label>
-          <select id="genre">
-            <option value="Pop">팝 (Pop)</option>
-            <option value="Rock">락 (Rock)</option>
-            <option value="Hip-Hop">힙합 (Hip-Hop)</option>
-            <option value="Ballad">발라드 (Ballad)</option>
-            <option value="Jazz">재즈 (Jazz)</option>
-            <option value="Classic">클래식 (Classic)</option>
-            <option value="Rhythm and Blues & Soul">R&B / 소울 (Rhythm and Blues & Soul)</option>
-            <option value="Electronic Dance Music">EDM (Electronic Dance Music)</option>
-          </select>
-
-          <button onclick="fetchRecommendations()">추천 받기</button>
-          <div id="status"></div>
-        </div>
-
-        <div class="panel">
-          <h2>추천 동영상</h2>
-          <div id="recommendations" class="grid"></div>
-        </div>
-
-        <div class="panel">
-          <h2>히스토리</h2>
-          <div class="actions">
-            <button onclick="loadHistory('latest')">최신순</button>
-            <button onclick="loadHistory('hits')">히트수 순</button>
-            <button onclick="loadHistory('search')">검색</button>
+        <div id="onboardingPanel" class="panel onboarding-panel">
+          <div class="onboarding-step active" id="stepWeather">
+            <div class="onboarding-title">오늘의 날씨는?</div>
+            <div class="onboarding-subtext">오늘의 분위기를 가장 잘 나타내는 날씨를 선택해 주세요.</div>
+            <div class="choice-grid">
+              <button type="button" class="option-btn" onclick="selectWeather('맑음')"><span class="emoji">☀️</span><span>맑음</span></button>
+              <button type="button" class="option-btn" onclick="selectWeather('흐림')"><span class="emoji">☁️</span><span>흐림</span></button>
+              <button type="button" class="option-btn" onclick="selectWeather('눈')"><span class="emoji">❄️</span><span>눈</span></button>
+              <button type="button" class="option-btn" onclick="selectWeather('비')"><span class="emoji">🌧️</span><span>비</span></button>
+              <button type="button" class="option-btn" onclick="selectWeather('더움')"><span class="emoji">🌡️</span><span>더움</span></button>
+              <button type="button" class="option-btn" onclick="selectWeather('쌀쌀')"><span class="emoji">🍃</span><span>쌀쌀</span></button>
+              <button type="button" class="option-btn" onclick="selectWeather('추움')"><span class="emoji">🧊</span><span>추움</span></button>
+            </div>
           </div>
-          <input id="searchBox" placeholder="검색어 입력" />
-          <button onclick="searchHistory()">검색</button>
-          <div id="historyList"></div>
+
+          <div class="onboarding-step" id="stepMood">
+            <div class="onboarding-title"><span id="moodTitleName">사용자</span>님의 기분을 고르세요!</div>
+            <div class="onboarding-subtext">지금 느끼는 감정에 가장 가까운 버튼을 선택해 주세요.</div>
+            <div class="choice-grid">
+              <button type="button" class="option-btn" onclick="selectMood('보통')"><span class="emoji">🙂</span><span>보통</span></button>
+              <button type="button" class="option-btn" onclick="selectMood('기쁨')"><span class="emoji">😄</span><span>기쁨</span></button>
+              <button type="button" class="option-btn" onclick="selectMood('우울')"><span class="emoji">😔</span><span>우울</span></button>
+              <button type="button" class="option-btn" onclick="selectMood('슬픔')"><span class="emoji">😢</span><span>슬픔</span></button>
+              <button type="button" class="option-btn" onclick="selectMood('화남')"><span class="emoji">😠</span><span>화남</span></button>
+              <button type="button" class="option-btn" onclick="selectMood('상쾌')"><span class="emoji">✨</span><span>상쾌</span></button>
+            </div>
+          </div>
+
+          <div class="onboarding-step" id="stepGenre">
+            <div class="onboarding-title">장르를 택하세요!</div>
+            <div class="onboarding-subtext">좋아하는 장르를 하나 골라주세요.</div>
+            <div class="choice-grid">
+              <button type="button" class="option-btn" onclick="selectGenre('Pop')"><span class="emoji">🎤</span><span>팝</span></button>
+              <button type="button" class="option-btn" onclick="selectGenre('Rock')"><span class="emoji">🎸</span><span>락</span></button>
+              <button type="button" class="option-btn" onclick="selectGenre('Hip-Hop')"><span class="emoji">🎧</span><span>힙합</span></button>
+              <button type="button" class="option-btn" onclick="selectGenre('Ballad')"><span class="emoji">🎼</span><span>발라드</span></button>
+              <button type="button" class="option-btn" onclick="selectGenre('Jazz')"><span class="emoji">🎷</span><span>재즈</span></button>
+              <button type="button" class="option-btn" onclick="selectGenre('Classic')"><span class="emoji">🎻</span><span>클래식</span></button>
+              <button type="button" class="option-btn" onclick="selectGenre('Rhythm and Blues & Soul')"><span class="emoji">🎺</span><span>R&B / 소울</span></button>
+              <button type="button" class="option-btn" onclick="selectGenre('Electronic Dance Music')"><span class="emoji">💃</span><span>EDM</span></button>
+            </div>
+          </div>
+
+            <!-- Inline nav controls for onboarding -->
+            <div class="page-controls-inline" aria-hidden="true">
+              <button id="onboardingBackBtn" class="inline-nav-btn" title="뒤로" aria-label="뒤로">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+            </div>
+
+          <div class="onboarding-step" id="stepSource">
+            <div class="onboarding-title">추천 소스를 선택해 주세요.</div>
+            <div class="onboarding-subtext">YouTube, Spotify, 또는 둘 다로 추천받을 수 있어요.</div>
+            <div class="choice-grid">
+              <button type="button" class="option-btn" onclick="selectSource('youtube')"><span class="emoji">📺</span><span>YouTube</span></button>
+              <button type="button" class="option-btn" onclick="selectSource('spotify')"><span class="emoji">🎵</span><span>Spotify</span></button>
+              <button type="button" class="option-btn" onclick="selectSource('both')"><span class="emoji">🎧</span><span>둘 다</span></button>
+            </div>
+          </div>
+
+          <div class="progress-dots" aria-label="진행 단계">
+            <span class="progress-dot active"></span>
+            <span class="progress-dot"></span>
+            <span class="progress-dot"></span>
+            <span class="progress-dot"></span>
+          </div>
+        </div>
+
+        <div id="mainContent" class="hidden">
+          <div class="panel">
+              <h2>추천 음악</h2>
+              <!-- Inline nav controls for recommendations -->
+              <div class="page-controls-inline" aria-hidden="true">
+                <button id="recommendBackBtn" class="inline-nav-btn" title="뒤로" aria-label="뒤로">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+                  </button>
+              </div>
+            <div id="status" class="status"></div>
+            <div id="recommendations" class="grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="myPageView" class="app-shell hidden">
+      <div class="container">
+        <div class="top-bar">
+          <div>
+            <h1>My Page</h1>
+            <p class="muted">저장된 음악 기록을 확인해 보세요.</p>
+          </div>
+          <div class="actions">
+            <button id="backToMainBtn" class="secondary">메인으로</button>
+            <button id="logoutBtnMyPage" class="secondary">로그아웃</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="page-title-row">
+            <h2>My Page</h2>
+            <p class="muted">사용자가 저장한 음악 히스토리를 확인할 수 있습니다.</p>
+          </div>
+          <div class="history-controls">
+            <button onclick="loadHistory('latest', 'myPageHistoryList')">최신순</button>
+            <button onclick="loadHistory('search', 'myPageHistoryList')">검색</button>
+          </div>
+          <div class="history-search">
+            <input id="myPageSearchBox" placeholder="검색어 입력" />
+            <button onclick="searchHistory('myPageHistoryList', 'myPageSearchBox')">검색</button>
+          </div>
+          <div id="myPageHistoryList"></div>
         </div>
       </div>
     </section>
@@ -371,6 +753,9 @@
       const authMessage = document.getElementById('authMessage');
       const introScreen = document.getElementById('introScreen');
       const mainApp = document.getElementById('mainApp');
+      const myPageView = document.getElementById('myPageView');
+      const onboardingPanel = document.getElementById('onboardingPanel');
+      const mainContent = document.getElementById('mainContent');
       const usernameInput = document.getElementById('usernameInput');
       const passwordInput = document.getElementById('passwordInput');
       const introActions = document.querySelector('.intro-actions');
@@ -378,6 +763,24 @@
       const authSwitch = document.querySelector('.auth-switch');
       const backToIntroBtn = document.getElementById('backToIntroBtn');
       let authMode = 'login';
+      let onboardingStep = 0;
+      let selectedWeather = '';
+      let selectedMood = '';
+      let selectedGenre = '';
+      let selectedSource = 'youtube';
+      let currentUserName = '사용자';
+      let __isHandlingPopstate = false;
+
+      function pushAppState(page, extra) {
+        if (__isHandlingPopstate) return;
+        const state = Object.assign({ page }, extra || {});
+        try { history.pushState(state, ''); } catch (e) { /* ignore */ }
+      }
+
+      function replaceAppState(page, extra) {
+        const state = Object.assign({ page }, extra || {});
+        try { history.replaceState(state, ''); } catch (e) { /* ignore */ }
+      }
 
       function updateIntroView() {
         const showForm = !authCard.classList.contains('hidden');
@@ -395,15 +798,32 @@
         usernameInput.value = '';
         passwordInput.value = '';
         updateIntroView();
+        updateNavVisibility();
+        pushAppState('auth', { authMode: mode });
         usernameInput.focus();
+      }
+
+      function saveAuth(token, username) {
+        sessionStorage.setItem('vibecatch_token', token);
+        if (username) {
+          sessionStorage.setItem('vibecatch_user', username);
+        }
+      }
+
+      function clearAuth() {
+        sessionStorage.removeItem('vibecatch_token');
+        sessionStorage.removeItem('vibecatch_user');
       }
 
       function showIntro() {
         introScreen.classList.remove('fade-out');
         introScreen.classList.remove('hidden');
         mainApp.classList.add('hidden');
+        myPageView.classList.add('hidden');
         authCard.classList.add('hidden');
         updateIntroView();
+        updateNavVisibility();
+        pushAppState('intro');
       }
 
       function showMainApp() {
@@ -411,7 +831,95 @@
         setTimeout(() => {
           introScreen.classList.add('hidden');
           mainApp.classList.remove('hidden');
+          myPageView.classList.add('hidden');
+          onboardingPanel.classList.remove('hidden');
+          mainContent.classList.add('hidden');
+          onboardingStep = 0;
+          renderOnboardingStep();
+          updateNavVisibility();
+          pushAppState('main');
         }, 220);
+      }
+
+      function showMyPage() {
+        mainApp.classList.add('hidden');
+        myPageView.classList.remove('hidden');
+        loadHistory('latest', 'myPageHistoryList');
+        updateNavVisibility();
+        pushAppState('my');
+      }
+
+      function showMainContent() {
+        onboardingPanel.classList.add('hidden');
+        mainContent.classList.remove('hidden');
+        updateNavVisibility();
+        pushAppState('recommend');
+      }
+
+      // Show global nav back button only on onboarding panel
+      function updateNavVisibility() {
+        const nav = document.getElementById('pageNav');
+        if (!nav) return;
+        const authVisible = authCard && !authCard.classList.contains('hidden');
+        const introVisible = introScreen && !introScreen.classList.contains('hidden');
+        const onboardingVisible = onboardingPanel && !onboardingPanel.classList.contains('hidden');
+        // show ONLY when onboarding panel is visible; hide on intro/auth/main/recommend/my
+        if (onboardingVisible && !authVisible && !introVisible) {
+          nav.classList.remove('hidden');
+        } else {
+          nav.classList.add('hidden');
+        }
+      }
+
+      function renderOnboardingStep() {
+        document.querySelectorAll('.onboarding-step').forEach((step, index) => {
+          const isActive = index === onboardingStep;
+          step.classList.toggle('active', isActive);
+          step.classList.toggle('hidden', !isActive);
+        });
+
+        document.querySelectorAll('.progress-dot').forEach((dot, index) => {
+          dot.classList.toggle('active', index === onboardingStep);
+        });
+
+        const moodTitle = document.getElementById('moodTitleName');
+        if (moodTitle) {
+          moodTitle.textContent = currentUserName;
+        }
+        // ensure nav visibility updates as onboarding steps change
+        updateNavVisibility();
+        // push state for onboarding step so back/forward navigates between steps
+        pushAppState('onboarding', { step: onboardingStep });
+      }
+
+      function selectWeather(value) {
+        selectedWeather = value;
+        onboardingStep = 1;
+        renderOnboardingStep();
+      }
+
+      function selectMood(value) {
+        selectedMood = value;
+        onboardingStep = 2;
+        renderOnboardingStep();
+      }
+
+      function selectGenre(value) {
+        selectedGenre = value;
+        onboardingStep = 3;
+        renderOnboardingStep();
+      }
+
+      async function selectSource(value) {
+        selectedSource = value;
+        try {
+          await fetchRecommendations();
+          showMainContent();
+        } catch (err) {
+          const status = document.getElementById('status');
+          status.className = 'status error';
+          status.innerHTML = err.message || '추천을 시작하지 못했습니다.';
+        }
       }
 
       function setAuthMessage(message, type = 'error') {
@@ -468,9 +976,9 @@
             if (!loginData?.token) {
               throw new Error('로그인 응답이 올바르지 않습니다.');
             }
-            localStorage.setItem('vibecatch_token', loginData.token);
-            localStorage.setItem('vibecatch_user', loginData.user?.username || username);
-            setAuthMessage('가입이 완료됐어요. 메인으로 이동합니다.', 'success');
+            saveAuth(loginData.token, loginData.user?.username || username);
+            currentUserName = loginData.user?.username || username;
+            setAuthMessage('가입이 완료됐어요. 다음 단계로 이동합니다.', 'success');
             setTimeout(() => showMainApp(), 400);
             return;
           }
@@ -479,9 +987,9 @@
             throw new Error('로그인 응답이 올바르지 않습니다.');
           }
 
-          localStorage.setItem('vibecatch_token', data.token);
-          localStorage.setItem('vibecatch_user', data.user?.username || username);
-          setAuthMessage('로그인되었습니다. 메인으로 이동합니다.', 'success');
+          saveAuth(data.token, data.user?.username || username);
+          currentUserName = data.user?.username || username;
+          setAuthMessage('로그인되었습니다. 다음 단계로 이동합니다.', 'success');
           setTimeout(() => showMainApp(), 400);
         } catch (err) {
           const fallbackMessage = '인증 처리에 실패했습니다. 아이디와 비밀번호를 다시 확인해주세요.';
@@ -494,16 +1002,15 @@
       }
 
       function logout() {
-        localStorage.removeItem('vibecatch_token');
-        localStorage.removeItem('vibecatch_user');
+        clearAuth();
         showIntro();
       }
 
       function initAuth() {
-        const savedToken = localStorage.getItem('vibecatch_token');
-        const savedUser = localStorage.getItem('vibecatch_user');
+        const savedToken = sessionStorage.getItem('vibecatch_token');
+        const savedUser = sessionStorage.getItem('vibecatch_user');
+        currentUserName = savedUser || '사용자';
         if (savedToken) {
-          document.querySelector('.top-bar h1').insertAdjacentHTML('afterend', `<p class="muted">환영합니다, ${savedUser || '사용자'}님</p>`);
           showMainApp();
         } else {
           showIntro();
@@ -515,21 +1022,49 @@
       document.getElementById('switchLoginBtn').addEventListener('click', () => showAuthForm('login'));
       document.getElementById('switchSignupBtn').addEventListener('click', () => showAuthForm('register'));
       document.getElementById('backToIntroBtn').addEventListener('click', showIntro);
+      (function() {
+        const toggleBtn = document.getElementById('passwordToggleBtn');
+        const passwordInput = document.getElementById('passwordInput');
+        // Initialize state
+        toggleBtn.classList.remove('active');
+        toggleBtn.addEventListener('click', () => {
+          const isShowing = passwordInput.type === 'text';
+          if (isShowing) {
+            passwordInput.type = 'password';
+            toggleBtn.classList.remove('active');
+            toggleBtn.setAttribute('aria-label', '비밀번호 표시');
+          } else {
+            passwordInput.type = 'text';
+            toggleBtn.classList.add('active');
+            toggleBtn.setAttribute('aria-label', '비밀번호 숨기기');
+          }
+        });
+      })();
       authForm.addEventListener('submit', handleAuthSubmit);
       document.getElementById('logoutBtn').addEventListener('click', logout);
+      document.getElementById('logoutBtnMyPage').addEventListener('click', logout);
+      document.getElementById('myPageBtn').addEventListener('click', showMyPage);
+      document.getElementById('backToMainBtn').addEventListener('click', showMainApp);
 
       async function fetchRecommendations() {
-        const weather = document.getElementById('weather').value;
-        const mood = document.getElementById('mood').value;
-        const genre = document.getElementById('genre').value;
+        const weather = selectedWeather;
+        const mood = selectedMood;
+        const genre = selectedGenre;
+        const source = selectedSource;
         const status = document.getElementById('status');
         status.innerHTML = '';
+
+        if (!weather || !mood || !genre) {
+          status.className = 'status error';
+          status.innerHTML = '선택이 완료되지 않았습니다.';
+          throw new Error('선택이 완료되지 않았습니다.');
+        }
 
         try {
           const res = await fetch('/api/recommendations', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ weather, mood, genre })
+            body: JSON.stringify({ weather, mood, genre, source })
           });
           const data = await res.json();
 
@@ -540,15 +1075,26 @@
           data.videos.forEach(video => {
             const card = document.createElement('div');
             card.className = 'video-card';
-            card.innerHTML = `
-              <iframe src="https://www.youtube.com/embed/${video.videoId}" allowfullscreen></iframe>
-              <h3>${video.title}</h3>
-              <p class="muted">${video.channelTitle || 'YouTube'}</p>
-              <div class="actions">
-                <button onclick="playHistory('${video.videoId}', '${video.title.replace(/'/g, "\\'")}', '${video.channelTitle || ''}')">재생</button>
-                <span class="pill">조회 ${video.hitCount || 0}</span>
-              </div>
-            `;
+            if (video.source === 'spotify') {
+              card.innerHTML = `
+                <div class="spotify-artwork"><img src="${video.image || ''}" alt="${video.title}" /></div>
+                <h3>${video.title}</h3>
+                <p class="muted">${video.channelTitle || 'Spotify'} · ${video.albumName || ''}</p>
+                <div class="actions">
+                  <button type="button" onclick="window.open('${video.spotifyUrl.replace(/'/g, "\\'")}', '_blank', 'noopener,noreferrer')">Spotify에서 듣기</button>
+                  <button onclick="saveToMyPage('${video.videoId}', '${video.title.replace(/'/g, "\\'")}', '${video.channelTitle || ''}', 'spotify', '${(video.spotifyUrl || '').replace(/'/g, "\\'")}')">저장</button>
+                </div>
+              `;
+            } else {
+              card.innerHTML = `
+                <iframe src="https://www.youtube.com/embed/${video.videoId}" allowfullscreen></iframe>
+                <h3>${video.title}</h3>
+                <p class="muted">${video.channelTitle || 'YouTube'}</p>
+                <div class="actions">
+                  <button onclick="saveToMyPage('${video.videoId}', '${video.title.replace(/'/g, "\\'")}', '${video.channelTitle || ''}', 'youtube')">저장</button>
+                </div>
+              `;
+            }
             container.appendChild(card);
           });
 
@@ -558,51 +1104,106 @@
         } catch (err) {
           status.className = 'status error';
           status.innerHTML = err.message;
+          throw err;
         }
       }
 
-      async function playHistory(videoId, title, channelTitle) {
+      async function saveToMyPage(videoId, title, channelTitle, source = 'youtube', spotifyUrl = '') {
         try {
           const res = await fetch('/api/history', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ videoId, title, channelTitle })
+            body: JSON.stringify({ videoId, title, channelTitle, source, spotifyUrl })
           });
           const data = await res.json();
-          if (!res.ok) throw new Error(data.error || '재생 기록 실패');
-          await fetch(`/api/history/${videoId}/hit`, { method: 'POST' });
-          loadHistory('latest');
+          if (!res.ok) throw new Error(data.error || '저장 실패');
+          loadHistory('latest', 'myPageHistoryList');
           alert(data.message);
         } catch (e) {
           alert(e.message);
         }
       }
 
-      async function loadHistory(sortBy = 'latest') {
+      async function playHistory(videoId, title, channelTitle, source = 'youtube', spotifyUrl = '') {
+        try {
+          const normalizedSource = String(source || '').toLowerCase();
+          const normalizedSpotifyUrl = String(spotifyUrl || '').trim();
+          const mediaUrl = normalizedSource === 'spotify' && normalizedSpotifyUrl
+            ? normalizedSpotifyUrl
+            : `https://www.youtube.com/watch?v=${videoId}`;
+
+          window.open(mediaUrl, '_blank', 'noopener,noreferrer');
+
+          const res = await fetch('/api/history', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ videoId, title, channelTitle, source: normalizedSource, spotifyUrl: normalizedSpotifyUrl })
+          });
+          // Try to parse JSON if present, but don't assume a JSON body to avoid parse errors
+          let data = null;
+          try {
+            const ct = res.headers.get('content-type') || '';
+            if (ct.includes('application/json')) data = await res.json();
+            else data = { message: await res.text() };
+          } catch (e) {
+            data = { message: '재생 기록 응답을 처리하지 못했습니다.' };
+          }
+          if (!res.ok) throw new Error(data.error || data.message || '재생 기록 실패');
+          // Note: '재생 수' (hit count) feature removed — no hit increment on play
+          loadHistory('latest', 'myPageHistoryList');
+        } catch (e) {
+          alert(e.message);
+        }
+      }
+
+      async function deleteHistoryEntry(videoId) {
+        try {
+          const res = await fetch(`/api/history/${videoId}`, {
+            method: 'DELETE',
+            headers: { 'Content-Type': 'application/json' }
+          });
+          let data = null;
+          try {
+            const ct = res.headers.get('content-type') || '';
+            if (ct.includes('application/json')) data = await res.json();
+            else data = { message: await res.text() };
+          } catch (e) {
+            data = { message: '서버 응답을 처리하지 못했습니다.' };
+          }
+          if (!res.ok) throw new Error(data.error || data.message || '삭제 실패');
+          loadHistory('latest', 'myPageHistoryList');
+          alert(data.message);
+        } catch (e) {
+          alert(e.message);
+        }
+      }
+
+      async function loadHistory(sortBy = 'latest', targetId = 'historyList') {
         try {
           const res = await fetch(`/api/history?sortBy=${sortBy}`);
           const data = await res.json();
           if (!res.ok) throw new Error(data.error || '히스토리 로드 실패');
-          renderHistory(data.history);
+          renderHistory(data.history, targetId);
         } catch (e) {
-          document.getElementById('historyList').innerHTML = `<div class='status error'>${e.message}</div>`;
+          document.getElementById(targetId).innerHTML = `<div class='status error'>${e.message}</div>`;
         }
       }
 
-      async function searchHistory() {
-        const query = document.getElementById('searchBox').value.trim();
+      async function searchHistory(targetId = 'historyList', searchBoxId = 'searchBox') {
+        const query = document.getElementById(searchBoxId).value.trim();
         try {
           const res = await fetch(`/api/history?sortBy=search&query=${encodeURIComponent(query)}`);
           const data = await res.json();
           if (!res.ok) throw new Error(data.error || '검색 실패');
-          renderHistory(data.history);
+          renderHistory(data.history, targetId);
         } catch (e) {
-          document.getElementById('historyList').innerHTML = `<div class='status error'>${e.message}</div>`;
+          document.getElementById(targetId).innerHTML = `<div class='status error'>${e.message}</div>`;
         }
       }
 
-      function renderHistory(history) {
-        const list = document.getElementById('historyList');
+      function renderHistory(history, targetId = 'historyList') {
+        const list = document.getElementById(targetId);
+        if (!list) return;
         if (!history.length) {
           list.innerHTML = '<div class="muted">기록이 없습니다.</div>';
           return;
@@ -613,8 +1214,8 @@
             <strong>${item.title}</strong><br/>
             <span class="muted">${item.channelTitle || 'YouTube'} · ${item.playedAt}</span><br/>
             <div class="actions">
-              <button onclick="playHistory('${item.videoId}', '${item.title.replace(/'/g, "\\'")}', '${item.channelTitle || ''}')">선택재생</button>
-              <span class="pill">히트 ${item.hitCount || 0}</span>
+              <button onclick="playHistory('${item.videoId}', '${item.title.replace(/'/g, "\\'")}', '${item.channelTitle || ''}', '${item.source || 'youtube'}', '${(item.spotifyUrl || '').replace(/'/g, "\\'")}')">선택재생</button>
+                <button class="secondary" type="button" onclick="deleteHistoryEntry('${item.videoId}')">삭제</button>
             </div>
           </div>
         `).join('');
@@ -623,6 +1224,55 @@
       window.addEventListener('DOMContentLoaded', () => {
         initAuth();
         loadHistory('latest');
+        // global nav button handlers (back only)
+        const backBtn = document.getElementById('navBackBtn');
+        if (backBtn) backBtn.addEventListener('click', () => { window.history.back(); });
+
+        // inline onboarding/recommend buttons (back only)
+        const obBack = document.getElementById('onboardingBackBtn');
+        const recBack = document.getElementById('recommendBackBtn');
+        if (obBack) obBack.addEventListener('click', () => { window.history.back(); });
+        if (recBack) recBack.addEventListener('click', () => { window.history.back(); });
+
+        // ensure nav visibility initial state
+        updateNavVisibility();
+        // establish initial history state that matches current view
+        try {
+          const initial = (function(){
+            if (authCard && !authCard.classList.contains('hidden')) return {page:'auth', authMode};
+            if (introScreen && !introScreen.classList.contains('hidden')) return {page:'intro'};
+            if (myPageView && !myPageView.classList.contains('hidden')) return {page:'my'};
+            if (mainApp && !mainApp.classList.contains('hidden')) return {page:'main'};
+            return {page:'intro'};
+          })();
+          replaceAppState(initial.page, initial);
+        } catch (e) { /* ignore */ }
+      });
+
+      // handle browser back/forward to navigate app views
+      window.addEventListener('popstate', (ev) => {
+        const state = ev.state || {};
+        __isHandlingPopstate = true;
+        try {
+          const page = state.page || 'intro';
+          switch (page) {
+            case 'auth': showAuthForm(state.authMode || 'login'); break;
+            case 'main': showMainApp(); break;
+            case 'my': showMyPage(); break;
+            case 'recommend': showMainContent(); break;
+            case 'onboarding':
+              onboardingStep = typeof state.step === 'number' ? state.step : 0;
+              renderOnboardingStep();
+              break;
+            case 'intro':
+            default:
+              showIntro();
+              break;
+          }
+        } finally {
+          // keep handling flag for a short window to avoid accidental push during delayed UI transitions
+          setTimeout(() => { __isHandlingPopstate = false; }, 500);
+        }
       });
     </script>
   </body>
